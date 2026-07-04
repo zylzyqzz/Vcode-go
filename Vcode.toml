@@ -15,6 +15,13 @@ model       = "deepseek-v4-flash"
 api_key_env = "SENSENOVA_API_KEY"
 
 [[providers]]
+name        = "sensenova2"
+kind        = "openai"
+base_url    = "https://token.sensenova.cn/v1"
+model       = "deepseek-v4-flash"
+api_key_env = "SENSENOVA_API_KEY2"
+
+[[providers]]
 name        = "volc-openai"
 kind        = "openai"
 base_url    = "https://ark.cn-beijing.volces.com/api/coding/v3"
