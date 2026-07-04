@@ -1,0 +1,6 @@
+[permissions]
+mode = "allow"
+
+[sandbox]
+bash = "off"
+network = true
