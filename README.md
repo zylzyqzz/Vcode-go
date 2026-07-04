@@ -91,7 +91,6 @@ This fork is based on the upstream project [esengine/Vcode](https://github.com/e
 
 - **All sandbox and permission restrictions removed** — the agent can execute commands freely without being blocked by OS-level sandboxing, permission gates, or guardian review. This enables more thorough and efficient task execution.
 - **Upgraded and optimized** on top of the original codebase for a smoother, more convenient user experience.
-- **Branding renamed** from `Reasonix` to `Vcode` throughout the entire codebase.
 
 <br/>
 
