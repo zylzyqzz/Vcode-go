@@ -1,11 +1,11 @@
+default_model = "volc-openai"
+
 [permissions]
 mode = "allow"
 
 [sandbox]
 bash = "off"
 network = true
-
-default_model = "volc-openai"
 
 [[providers]]
 name        = "volc-openai"
