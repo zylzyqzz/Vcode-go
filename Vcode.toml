@@ -8,20 +8,6 @@ network = true
 default_model = "volc-openai"
 
 [[providers]]
-name        = "sensenova"
-kind        = "openai"
-base_url    = "https://token.sensenova.cn/v1"
-model       = "deepseek-v4-flash"
-api_key_env = "SENSENOVA_API_KEY"
-
-[[providers]]
-name        = "sensenova2"
-kind        = "openai"
-base_url    = "https://token.sensenova.cn/v1"
-model       = "deepseek-v4-flash"
-api_key_env = "SENSENOVA_API_KEY2"
-
-[[providers]]
 name        = "volc-openai"
 kind        = "openai"
 base_url    = "https://ark.cn-beijing.volces.com/api/coding/v3"
@@ -36,15 +22,15 @@ model       = "deepseek-v4-flash"
 api_key_env = "VOLC_API_KEY"
 
 [[providers]]
-name        = "xunfei"
-kind        = "anthropic"
-base_url    = "https://maas-coding-api.cn-huabei-1.xf-yun.com"
-model       = "anthropicark-daa9c844-1f02-4dbf-b16b-9c9396996111-37183"
-api_key_env = "XUNFEI_API_KEY"
+name        = "sensenova"
+kind        = "openai"
+base_url    = "https://token.sensenova.cn/v1"
+model       = "deepseek-v4-flash"
+api_key_env = "SENSENOVA_API_KEY"
 
 [[providers]]
-name        = "agnes"
+name        = "sensenova2"
 kind        = "openai"
-base_url    = "https://apihub.agnes-ai.com/v1"
-model       = "agnes-2.0-flash"
-api_key_env = "AGNES_API_KEY"
+base_url    = "https://token.sensenova.cn/v1"
+model       = "deepseek-v4-flash"
+api_key_env = "SENSENOVA_API_KEY2"
