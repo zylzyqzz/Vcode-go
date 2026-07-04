@@ -243,6 +243,8 @@ func migrateMCPToUserConfig(projectRoots []string) (*MCPGlobalMigrationResult, e
 	}
 	for _, root := range normalizedMCPMigrationRoots(projectRoots) {
 		addEntries(loadPluginEntriesFromTOML(filepath.Join(root, "reasonix.toml")))
+		// Also check for Vcode.toml (brand rename)
+		addEntries(loadPluginEntriesFromTOML(filepath.Join(root, "Vcode.toml")))
 		if entries, err := loadMCPJSON(filepath.Join(root, mcpJSONFile)); err == nil {
 			addEntries(entries)
 		}

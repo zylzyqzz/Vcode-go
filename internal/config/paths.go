@@ -412,6 +412,26 @@ func CommandDirsForRoot(root string) []string {
 	return dirs
 }
 
+// projectTOMLPath returns the project config file path for root, preferring
+// Vcode.toml and falling back to reasonix.toml for existing legacy projects.
+func projectTOMLPath(root string) string {
+	root = resolveRoot(root)
+	candidates := []string{"Vcode.toml", "reasonix.toml"}
+	for _, name := range candidates {
+		p := name
+		if root != "." {
+			p = filepath.Join(root, name)
+		}
+		if _, err := os.Stat(p); err == nil {
+			return p
+		}
+	}
+	if root != "." {
+		return filepath.Join(root, "reasonix.toml")
+	}
+	return "reasonix.toml"
+}
+
 // SourcePath returns the highest-priority config file that exists, or "" if none.
 func SourcePath() string {
 	return SourcePathForRoot(".")
@@ -420,11 +440,7 @@ func SourcePath() string {
 // SourcePathForRoot returns the highest-priority config file that exists under
 // root, or "" if none. Equivalent to SourcePath() when root is ".".
 func SourcePathForRoot(root string) string {
-	root = resolveRoot(root)
-	projectTOML := "reasonix.toml"
-	if root != "." {
-		projectTOML = filepath.Join(root, "reasonix.toml")
-	}
+	projectTOML := projectTOMLPath(root)
 	if _, err := os.Stat(projectTOML); err == nil {
 		return projectTOML
 	}

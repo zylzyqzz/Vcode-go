@@ -24,7 +24,7 @@ func Load() (*Config, error) {
 // LoadForRoot builds the configuration with project files resolved from root
 // instead of the current working directory. When root is "" or ".", it behaves
 // like Load(). This is the workspace-aware entry point: desktop tabs use it so
-// each project's reasonix.toml + .mcp.json are resolved independently without
+// each project's Vcode.toml (or reasonix.toml legacy) + .mcp.json are resolved independently without
 // changing the process cwd, while provider keys stay rooted in Reasonix home.
 func LoadForRoot(root string) (*Config, error) {
 	root = resolveRoot(root)
@@ -33,10 +33,7 @@ func LoadForRoot(root string) (*Config, error) {
 	cfg.setExpansionEnv(expansionEnv)
 	cfg.CredentialsStore = credentialsStoreMode()
 
-	projectTOML := "reasonix.toml"
-	if root != "." {
-		projectTOML = filepath.Join(root, "reasonix.toml")
-	}
+	projectTOML := projectTOMLPath(root)
 
 	var tomlSources []string
 	if uc := userConfigLoadPath(); uc != "" {
