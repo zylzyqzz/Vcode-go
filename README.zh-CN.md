@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/logo.svg" alt="Vcode" width="640"/>
+  <strong>Vcode</strong>
 </p>
 
 <p align="center">
