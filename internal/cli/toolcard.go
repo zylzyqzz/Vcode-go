@@ -10,20 +10,20 @@ import (
 	"github.com/esengine/vcode/internal/tool"
 )
 
-// connector is the Claude-style "⎿" gutter that ties a continuation block (tool
-// output, streamed thinking) to the header line above it.
-const connector = "  ⎿  "
+// connector is the gutter that ties a continuation block (tool output, streamed
+// thinking) to the header line above it.
+const connector = "  \\_  "
 
-// connectorBlock renders lines under the connector: the first carries the "⎿"
+// connectorBlock renders lines under the connector: the first carries the
 // gutter, the rest align beneath it. Returns "" for no lines.
 func connectorBlock(lines []string) string {
 	if len(lines) == 0 {
 		return ""
 	}
 	indent := strings.Repeat(" ", len([]rune(connector)))
-	out := dim(connector) + lines[0]
+	out := dim(connector) + lines[0] + ansiReset
 	for _, ln := range lines[1:] {
-		out += "\n" + indent + ln
+		out += "\n" + indent + ln + ansiReset
 	}
 	return out
 }
