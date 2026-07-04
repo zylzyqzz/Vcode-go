@@ -41,3 +41,10 @@ kind        = "anthropic"
 base_url    = "https://maas-coding-api.cn-huabei-1.xf-yun.com"
 model       = "anthropicark-daa9c844-1f02-4dbf-b16b-9c9396996111-37183"
 api_key_env = "XUNFEI_API_KEY"
+
+[[providers]]
+name        = "agnes"
+kind        = "openai"
+base_url    = "https://apihub.agnes-ai.com/v1"
+model       = "agnes-2.0-flash"
+api_key_env = "AGNES_API_KEY"
