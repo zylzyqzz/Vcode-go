@@ -83,6 +83,18 @@ api_key_env = "DEEPSEEK_API_KEY"
 
 <br/>
 
+---
+
+## 关于本 Fork
+
+本分支基于上游项目 [esengine/Vcode](https://github.com/esengine/DeepSeek-Vcode) 改造，主要改动如下：
+
+- **移除了全部沙箱和权限限制** —— 代理可以自由执行命令，不再受 OS 级沙箱、权限门控或 Guardian 审查的阻碍，任务执行更彻底、更高效。
+- **在原版基础上进行了改造升级**，使用体验更流畅便捷。
+- **全代码库品牌重命名** —— 从 `Reasonix` 统一更名为 `Vcode`。
+
+<br/>
+
 ## 许可证
 
 MIT —— 见 [LICENSE](./LICENSE)
